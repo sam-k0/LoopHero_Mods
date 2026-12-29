@@ -308,13 +308,30 @@ if (static_cast<std::string>(type) == "array")
 A `const char*` you get from a `YYRValue` points into that value's string, so it is only valid while the value is alive and unchanged, and it is `nullptr` if the value isn't a string.
 Convert to `std::string` instead, especially when reusing the same `YYRValue` inside a loop.
 
+### Asset directory
+
+If your mod loads its own files, put them into `Assets/<mod id>/` so it's clear which files belong to which mod:
+
+```
+Assets/
+├── naym.loophero.customcards/
+└── sam-k0.loophero.assetloader/
+    └── any-files
+```
+
+`Filesys::GetAssetDir` returns the full path with a trailing backslash and creates the directory if it doesn't exist yet:
+
+```cpp
+std::string assetDir = Filesys::GetAssetDir(gPluginName);
+```
+
 ### Sprites
 
 Load sprites at runtime with `sprite_add`. Use the full path, the working directory is the game directory.
 The returned id can be used like any game sprite, e.g. for `sprite_index`:
 
 ```cpp
-std::string path = Filesys::GetCurrentDir() + "\\Assets\\my_sprite.png";
+std::string path = Filesys::GetAssetDir(gPluginName) + "my_sprite.png";
 // file, subimages, removeback, smooth, xorig, yorig
 double spriteRef = Binds::CallBuiltinA("sprite_add", { path, 1., false, false, 0., 0. });
 Binds::CallBuiltinA("variable_instance_set", { buttonRef, "sprite_index", spriteRef });

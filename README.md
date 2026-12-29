@@ -51,7 +51,7 @@ and download "LoopHeroCallbackCore.dll" (the Callback Core).
 # Installation of the actual mods
 
 Download the mods you want from the [mod list](https://github.com/sam-k0/LoopHero_Mods/blob/master/mods.md) and put the `.dll` files into the "autoexec" folder.<br>
-If a mod comes with an `Assets` folder, create it in the game directory as well and put its contents (e.g. image files) there.
+If a mod comes with an `Assets` folder, copy it into the game directory. Each mod has its own folder in there, named after its mod ID (e.g. `Assets/sam-k0.loophero.assetloader/`).
 
 # Credits
 

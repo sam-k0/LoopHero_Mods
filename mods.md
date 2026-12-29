@@ -31,7 +31,7 @@ It will look something like this:
 ├── autoexec/              &lt;-- the folder where you put mods
 │   └── LoopHeroCallbackCore.dll &lt;-- the callback core / core mod
 └── *other game files*</code></pre>
-If you download a mod that uses the <code>Assets</code> folder, create it also in the game directory and put all contents like jpg files there.
+If you download a mod that uses the <code>Assets</code> folder, put its files into the folder named after its mod ID, e.g. <code>Assets/sam-k0.loophero.assetloader/</code>.
 
 → If you are using a SteamDeck (Linux) you need to follow these extra steps [to get proton recognize the dinput8.dll](https://www.reddit.com/r/linux_gaming/comments/y08u34/comment/irqlpkr/?utm_source=share&utm_medium=mweb3x&utm_name=mweb3xcss&utm_term=1&utm_content=share_button).
 </details>
