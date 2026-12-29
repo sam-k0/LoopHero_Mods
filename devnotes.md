@@ -314,7 +314,7 @@ If your mod loads its own files, put them into `Assets/<mod id>/` so it's clear 
 
 ```
 Assets/
-├── naym.loophero.customcards/
+├── naym.loophero.customcard/
 └── sam-k0.loophero.assetloader/
     └── any-files
 ```
