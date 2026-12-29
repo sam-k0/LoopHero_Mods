@@ -2,23 +2,20 @@
 #include "Filesystem.h"
 #include <SDK.hpp>
 #include <string>
-// Asset Loading
+// Asset Loading and changing
 namespace Assets {
-    // sprite_add(filepath, imgnum, removebg, smooth, xorig, yorig)
-    // Filepath is relative to the EXE directory
+    
+    // Adds a new sprite to the game. Filepath is relative to the mod's asset directory
     double AddSprite(std::string filepath, int imgnum, bool removebg, bool smooth, int xorig, int yorig)
     {
-        // Get the current directory
-        std::string currentDir = Filesys::GetCurrentDir();
-        // Add the filepath to the current directory
-        std::string fullpath = currentDir + "\\" + filepath;
+        std::string fullpath = Filesys::GetAssetDir(gPluginName) + filepath;
 
-        //PrintMessage(Color::CLR_AQUA, fullpath.c_str());
+        //PrintMessage(Color::CLR_AQUA, "%s", fullpath.c_str());
 
         // Check if the file exists
         if (!Filesys::FileExists(fullpath))
         {
-            PrintMessage(Color::CLR_RED, (("Asset could not be resolved: ") + fullpath).c_str());
+            Misc::Print("Asset could not be resolved: " + fullpath, CLR_RED);
             return -1.0;
         }
 
@@ -28,7 +25,7 @@ namespace Assets {
         double res = static_cast<double>(spriteref);
         if (res != -1.0)
         {
-            PrintMessage(Color::CLR_GREEN, (("Loaded asset: ") + fullpath).c_str());
+            Misc::Print("Loaded asset: " + fullpath, CLR_GREEN);
         }
         return res; // return the sprite id
     }
@@ -88,26 +85,23 @@ namespace Assets {
         CallBuiltin(yyrval, "sprite_set_offset", nullptr, nullptr, { spriteID, xoff, yoff });        
     }
 
-    //Replaces the spriteID with a sprite from fpath permanently
+    //Replaces the spriteID with a sprite from fpath permanently. fpath is relative to the mod's asset directory
     void SpriteReplace(double spriteID, std::string fpath, double imgnum, bool removebg, bool smooth, double xorig, double yorig)
     {
-        // Get the current directory
-        std::string currentDir = Filesys::GetCurrentDir();
-        // Add the filepath to the current directory
-        std::string fullpath = currentDir + "\\" + fpath;
+        std::string fullpath = Filesys::GetAssetDir(gPluginName) + fpath;
 
-        //PrintMessage(Color::CLR_AQUA, fullpath.c_str());
+        //PrintMessage(Color::CLR_AQUA, "%s", fullpath.c_str());
 
         // Check if the file exists
         if (!Filesys::FileExists(fullpath))
         {
-            PrintMessage(Color::CLR_RED, (("Asset could not be resolved: ") + fullpath).c_str());
+            Misc::Print("Asset could not be resolved: " + fullpath, CLR_RED);
             return;
         }
 
         YYRValue yyrval;
-        CallBuiltin(yyrval, "sprite_replace", nullptr, nullptr, {spriteID, fpath, imgnum, removebg, smooth, xorig, yorig});
-        PrintMessage(Color::CLR_GREEN, (("Replaced asset: ") + fullpath).c_str());
+        CallBuiltin(yyrval, "sprite_replace", nullptr, nullptr, {spriteID, fullpath, imgnum, removebg, smooth, xorig, yorig});
+        Misc::Print("Replaced asset: " + fullpath, CLR_GREEN);
     }
 
     // only works on runtime-loaded assets
